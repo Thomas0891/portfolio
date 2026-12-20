@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S Thomas — AI Projects Live</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#070b1a;color:#eef2ff}
+.blob{position:fixed;border-radius:50%;filter:blur(80px);opacity:.5;z-index:0;animation:float 9s ease-in-out infinite alternate}
+.b1{width:380px;height:380px;background:#6d28d9;left:-140px;top:-140px}.b2{width:340px;height:340px;background:#0891b2;right:-120px;bottom:-120px}
+@keyframes float{to{transform:translate(50px,40px) scale(1.12)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+main{position:relative;z-index:1;max-width:980px;margin:auto;padding:34px 16px 64px}
+.badge{display:inline-block;padding:7px 13px;border:1px solid #67e8f9;border-radius:999px;color:#a5f3fc;font-size:12px;letter-spacing:.12em}
+h1{font-size:clamp(34px,7vw,60px);line-height:1;margin:16px 0 10px;background:linear-gradient(90deg,#fff,#a5b4fc,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#cbd5e1;font-size:17px;line-height:1.6;max-width:760px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 16px}
+.tab{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#e2e8f0;padding:11px 14px;border-radius:999px;font-weight:700;cursor:pointer}
+.tab.active{background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;border-color:transparent}
+.panel{display:none;animation:rise .45s ease both}.panel.active{display:block}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:22px;margin:14px 0;backdrop-filter:blur(14px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.big{font-size:34px;font-weight:800;color:#67e8f9}
+button.run{background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;border:0;padding:13px 20px;border-radius:14px;font-weight:800;cursor:pointer;font-size:16px}
+input,textarea,select{width:100%;padding:13px;border-radius:13px;border:1px solid #334155;background:#0f172a;color:#fff;margin:8px 0 14px;font-size:16px}
+input[type=range]{padding:0}
+pre{white-space:pre-wrap;background:#020617;border:1px solid #1e293b;padding:18px;border-radius:16px;line-height:1.6;min-height:80px;font-size:15px}
+.tag{display:inline-block;background:#1e293b;padding:6px 10px;border-radius:99px;margin:4px;color:#bae6fd}
+a{color:#67e8f9}.note{color:#94a3b8;line-height:1.6}footer{color:#94a3b8;margin-top:30px;line-height:1.7}
+.bar{height:10px;background:#1e293b;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a78bfa,#22d3ee);transition:width .8s ease}
+</style></head><body><div class="blob b1"></div><div class="blob b2"></div><main>
+<span class="badge">S THOMAS · AI/ML ENGINEER · B.TECH CSE 2027</span>
+<h1>My 4 AI Projects — Try Them Live</h1>
+<p class="sub">Tap a project, change the input, press the button. Every result below is calculated in your browser from what you type — same logic as the Python code on GitHub. No video, no screenshot.</p>
+
+<div class="tabs">
+<button class="tab active" data-p="p1">🔍 Finding Missing People</button>
+<button class="tab" data-p="p2">🤖 Multi-Agent Research</button>
+<button class="tab" data-p="p3">🎯 AI Mock Interview</button>
+<button class="tab" data-p="p4">🎬 AI Video Assistant</button>
+</div>
+
+<section class="panel active" id="p1"><div class="card">
+<h2>Finding Missing People — face-embedding matching</h2>
+<p class="note">40 enrolled identities (synthetic embeddings), probe faces matched by cosine similarity. Move the threshold and re-run: lower = more matches but more false matches. Real deployment needs a real face model, consent and human verification — synthetic numbers are not a real-world accuracy claim. 🏆 Best 3rd Year Project.</p>
+<div class="grid"><div class="card"><div class="big" id="fAcc">—</div><p>Accuracy (synthetic)</p><div class="bar"><i id="fBar"></i></div></div>
+<div class="card"><div class="big" id="fPrec">—</div><p>Precision</p></div>
+<div class="card"><div class="big" id="fRec">—</div><p>Recall</p></div></div>
+<label>Threshold <b id="fTv">0.55</b></label>
+<input type="range" id="fTh" min="0.2" max="0.85" step="0.05" value="0.55">
+<button class="run" id="fRun">Run matching</button><pre id="fOut">Press run…</pre>
+<p><a href="https://github.com/Thomas0891/finding-missing-people">GitHub code ↗</a></p></div></section>
+
+<section class="panel" id="p2"><div class="card">
+<h2>Multi-Agent AI Research — Planner → Researcher → Analyst → Writer</h2>
+<p class="note">Type any topic. The Researcher retrieves from a small built-in corpus with TF-IDF, the Analyst extracts key terms, the Writer builds the report. Try “machine learning evaluation” or “large language models”.</p>
+<input id="rTopic" value="computer vision face recognition">
+<button class="run" id="rRun">Run agents</button><div id="rTags"></div><pre id="rOut">Agents ready…</pre>
+<p><a href="https://github.com/Thomas0891/multi-agent-research">GitHub code ↗</a></p></div></section>
+
+<section class="panel" id="p3"><div class="card">
+<h2>AI Mock Interview Coach</h2>
+<p class="note">Pick a role, answer in your own words, get a transparent score (relevance, structure, depth) with exactly what to improve — then the next question.</p>
+<select id="iRole"><option>AI/ML Engineer</option><option>Data Scientist</option><option>Data Analyst</option></select>
+<h3 id="iQ"></h3>
+<textarea id="iAns" rows="6">I am a final year B.Tech CSE student. I built machine learning projects in Python, for example a face recognition model, and evaluated results using precision and recall.</textarea>
+<button class="run" id="iRun">Score my answer</button>
+<div class="grid" style="margin-top:14px"><div class="card"><div class="big" id="iScore">—</div><p>Score /10</p><div class="bar"><i id="iBar"></i></div></div></div>
+<pre id="iOut">Feedback will appear here.</pre>
+<p><a href="https://github.com/Thomas0891/ai-mock-interview-coach">GitHub code ↗</a></p></div></section>
+
+<section class="panel" id="p4"><div class="card">
+<h2>AI Video Assistant — transcript summary + Q&amp;A</h2>
+<p class="note">Paste any transcript (plain text or SRT/VTT), ask a question. Summary is extractive; the answer is retrieved from the transcript with its timestamp, never invented.</p>
+<textarea id="vTx" rows="9">Machine learning models learn patterns from data. Training data quality decides model quality. Evaluation uses precision, recall and F1 score on held out test data. Accuracy alone can mislead on imbalanced datasets. Computer vision uses convolutional neural networks for images. Transfer learning speeds up training with pretrained models. Large language models summarise text and answer questions. Retrieval augmented generation grounds answers in documents.</textarea>
+<input id="vQ" value="How is a model evaluated?">
+<button class="run" id="vRun">Summarise + Answer</button><pre id="vOut">Ready…</pre>
+<p><a href="https://github.com/Thomas0891/ai-video-assistant">GitHub code ↗</a></p></div></section>
+
+<footer>Built by S Thomas · Final-year B.Tech CSE 2027 · Python · Machine Learning · Computer Vision · Generative AI<br>
+Portfolio: <a href="https://portfolio-gamma-sable-67.vercel.app">portfolio-gamma-sable-67.vercel.app</a> · GitHub: <a href="https://github.com/Thomas0891">github.com/Thomas0891</a></footer>
+</main>
+<script>
+"use strict";
+const STOP=new Set("the a an and or of to in is are for on with as by at from this that it be you we".split(" "));
+const tokens=t=>(t.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(x=>!STOP.has(x)&&x.length>2);
+const counter=a=>{const c={};a.forEach(x=>c[x]=(c[x]||0)+1);return c};
+const topTerms=(c,n)=>Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,n).map(e=>e[0]);
+
+/* 1. Finding Missing People: cosine matching on synthetic embeddings */
+function rng(seed){return()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}}
+function vec(r,d=32){const v=Array.from({length:d},()=>r()*2-1),n=Math.hypot(...v);return v.map(x=>x/n)}
+const cos=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+function evaluateMatching(th){
+  const rand=rng(7),people=Array.from({length:40},(_,i)=>({id:"P"+i,v:vec(rand)}));
+  let tp=0,fp=0,fn=0,tn=0,top=null;
+  people.forEach((p,i)=>{
+    let probe=p.v.map(x=>x+(rand()-.5)*.25);const n=Math.hypot(...probe);probe=probe.map(x=>x/n);
+    const best=people.map(q=>[cos(probe,q.v),q]).sort((a,b)=>b[0]-a[0])[0];
+    if(i===0)top={id:best[1].id,score:+best[0].toFixed(3)};
+    if(best[0]>=th&&best[1]===p)tp++;else if(best[0]>=th){fp++;fn++}else fn++;
+  });
+  for(let i=0;i<20;i++){const probe=vec(rand),best=Math.max(...people.map(p=>cos(probe,p.v)));best>=th?fp++:tn++}
+  return{threshold:th,tp,fp,fn,tn,top_match:top,
+    accuracy:+((tp+tn)/(tp+fp+fn+tn)).toFixed(4),
+    precision:+(tp/(tp+fp||1)).toFixed(4),recall:+(tp/(tp+fn||1)).toFixed(4)};
+}
+
+/* 2. Multi-Agent Research: TF-IDF retrieval over a local corpus */
+const CORPUS=[
+ {title:"Computer Vision Basics",text:"Computer vision lets machines interpret images. Convolutional neural networks extract features, transfer learning reuses pretrained models, and face recognition compares embedding vectors with cosine similarity."},
+ {title:"Large Language Models",text:"Large language models predict tokens and can summarise, answer questions and follow instructions. Prompt engineering and retrieval augmented generation improve reliability by grounding answers in documents."},
+ {title:"Machine Learning Evaluation",text:"Machine learning models should be evaluated with held out data. Precision, recall, F1 score and confusion matrices reveal errors that accuracy alone hides, especially on imbalanced datasets."},
+ {title:"Data Science Workflow",text:"A data science workflow covers data cleaning, exploratory analysis, feature engineering, model training and evaluation. Pandas and NumPy support analysis, while visualisation communicates findings."},
+ {title:"AI Agents",text:"AI agents plan tasks, use tools and collaborate. Multi agent systems split research into planning, searching, analysis and writing roles, which makes outputs easier to inspect and improve."}];
+function runResearch(topic){
+  topic=(topic||"").trim();if(!topic)return{error:"Type a topic first."};
+  const questions=[`What is ${topic}?`,`How does ${topic} work?`,`How is ${topic} evaluated?`,`What are practical uses of ${topic}?`];
+  const q=counter(tokens(topic)),df={};
+  CORPUS.forEach(d=>new Set(tokens(d.text)).forEach(t=>df[t]=(df[t]||0)+1));
+  let findings=CORPUS.map(d=>{
+    const tf=counter(tokens(d.title+" "+d.text));let score=0;
+    for(const[term,count]of Object.entries(q))if(tf[term])
+      score+=(1+Math.log(tf[term]))*(Math.log((CORPUS.length+1)/((df[term]||0)+1))+1)*count;
+    return{title:d.title,text:d.text,score:+score.toFixed(3)};
+  }).filter(f=>f.score>0).sort((a,b)=>b.score-a.score).slice(0,3);
+  if(!findings.length)findings=CORPUS.slice(0,2).map(d=>({...d,score:0}));
+  const keyTerms=topTerms(counter(findings.flatMap(f=>tokens(f.text))),8);
+  const report=[`# Research Report: ${topic}`,"","## Key terms",keyTerms.join(", "),"","## Findings",
+    ...findings.flatMap((f,i)=>[`### ${i+1}. ${f.title} (relevance ${f.score})`,f.text,""]),
+    "## Questions explored",...questions.map(x=>"- "+x),"","## Conclusion",
+    `This offline report grounds '${topic}' in ${findings.length} retrieved source(s).`].join("\n");
+  return{topic,questions,findings,key_terms:keyTerms,report,agents:["Planner","Researcher","Analyst","Writer"]};
+}
+
+/* 3. AI Mock Interview Coach: transparent rule-based scoring */
+const QUESTIONS={
+ "AI/ML Engineer":[["Tell me about yourself and your AI/ML background.",["python","machine learning","project","model"]],
+  ["Explain a machine learning project you built end to end.",["data","model","evaluation","result","deployed"]],
+  ["How do you evaluate a classification model?",["precision","recall","f1","confusion matrix","validation"]],
+  ["What is overfitting and how do you prevent it?",["overfitting","regularization","cross validation","training","test"]],
+  ["Explain how a CNN works for image classification.",["convolution","feature","pooling","tensorflow","image"]],
+  ["What are LLMs and how have you used them?",["llm","prompt","langchain","generative","agent"]]],
+ "Data Scientist":[["Tell me about yourself and your data science background.",["python","data","analysis","project"]],
+  ["Walk me through your data cleaning process.",["missing","outlier","cleaning","pandas","duplicate"]],
+  ["How do you choose between models?",["accuracy","validation","metric","baseline","compare"]],
+  ["Explain bias and variance.",["bias","variance","overfitting","underfitting"]],
+  ["How do you communicate findings to non-technical people?",["visualization","dashboard","stakeholder","story","insight"]],
+  ["Describe an EDA you performed.",["eda","distribution","correlation","visualization","insight"]]],
+ "Data Analyst":[["Tell me about yourself and your analytics background.",["sql","python","data","dashboard"]],
+  ["How do you write a SQL query to find top customers?",["select","group by","order by","join","sum"]],
+  ["How do you handle missing data?",["missing","impute","drop","mean","median"]],
+  ["Which charts do you use and when?",["bar","line","scatter","trend","comparison"]],
+  ["How do you check data quality?",["duplicate","null","outlier","validation","accuracy"]],
+  ["Describe a dashboard or report you built.",["dashboard","kpi","insight","visualization","stakeholder"]]]};
+const STRUCTURE=["first","then","because","for example","result","finally","however","so "];
+function scoreAnswer(answer,keywords){
+  const text=(answer||"").toLowerCase(),words=text.match(/[a-z0-9']+/g)||[];
+  if(words.length<5)return{score:1,relevance:0,structure:0,depth:0,matched:[],missing:keywords,
+    feedback:"Answer is too short — aim for 60-120 words with an example."};
+  const matched=keywords.filter(k=>text.includes(k));
+  const relevance=keywords.length?matched.length/keywords.length:0;
+  const structure=Math.min(1,STRUCTURE.filter(s=>text.includes(s)).length/3);
+  const depth=Math.min(1,words.length/90);
+  const specificity=/\d|%|project|built|used|improved/.test(text)?1:0.4;
+  const score=Math.round(10*(0.45*relevance+0.2*structure+0.2*depth+0.15*specificity)*10)/10;
+  const tips=[];
+  if(relevance<0.6)tips.push("Cover: "+keywords.filter(k=>!matched.includes(k)).join(", "));
+  if(structure<0.6)tips.push("Use structure: situation -> action -> result.");
+  if(depth<0.6)tips.push("Add more detail and a concrete example.");
+  if(!tips.length)tips.push("Strong answer — keep this structure.");
+  return{score,relevance:+relevance.toFixed(2),structure:+structure.toFixed(2),depth:+depth.toFixed(2),
+    matched,missing:keywords.filter(k=>!matched.includes(k)),feedback:tips.join(" ")};
+}
+
+/* 4. AI Video Assistant: extractive summary + grounded Q&A */
+function stem(x){for(const p of["evalu","summar","transcri","recogn","classif"])if(x.startsWith(p))return p;
+  return x.endsWith("s")&&x.length>4?x.slice(0,-1):x.endsWith("ing")&&x.length>6?x.slice(0,-3):x.endsWith("ed")&&x.length>5?x.slice(0,-2):x}
+const vtokens=t=>(t.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(x=>!STOP.has(x)&&x.length>2).map(stem);
+function parseTranscript(raw){
+  const chunks=[];let time="00:00",buf=[];
+  for(const rawLine of(raw||"").split(/\n/)){const line=rawLine.trim();
+    const m=line.match(/(\d{2}:\d{2}:\d{2})[.,]\d+\s*-->/);
+    if(m){if(buf.length)chunks.push({start:time,text:buf.join(" ")});buf=[];time=m[1].slice(3);continue}
+    if(!line||/^\d+$/.test(line)||line.toUpperCase().startsWith("WEBVTT"))continue;
+    buf.push(line.replace(/<[^>]+>/g,""));}
+  if(buf.length)chunks.push({start:time,text:buf.join(" ")});
+  if(!chunks.length&&(raw||"").trim())chunks.push({start:"00:00",text:raw.trim()});
+  return chunks;
+}
+function analyseVideo(raw,question){
+  const chunks=parseTranscript(raw),full=chunks.map(c=>c.text).join(" ");
+  const sents=full.split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(s=>s.length>15);
+  const freq=counter(vtokens(full));
+  let summary=sents;
+  if(sents.length>3){
+    const scored=sents.map((s,i)=>({s,i,v:[...new Set(vtokens(s))].reduce((a,t)=>a+(freq[t]||0),0)/Math.max(vtokens(s).length,1)}));
+    summary=scored.sort((a,b)=>b.v-a.v).slice(0,3).sort((a,b)=>a.i-b.i).map(x=>x.s);
+  }
+  const q=new Set(vtokens(question||""));let best=null,bestScore=0;
+  for(const c of chunks){const overlap=[...q].filter(t=>new Set(vtokens(c.text)).has(t)).length;
+    const score=overlap/Math.sqrt(Math.max(vtokens(c.text).length,1));
+    if(score>bestScore){best=c;bestScore=score}}
+  const qa=(!best||bestScore===0)?{answer:"This topic is not covered in the transcript.",timestamp:null,confidence:0}
+    :{answer:best.text,timestamp:best.start,confidence:+Math.min(bestScore,1).toFixed(3)};
+  return{summary,key_points:topTerms(freq,6),qa,word_count:full.split(/\s+/).filter(Boolean).length,
+    reading_minutes:Math.round(full.split(/\s+/).filter(Boolean).length/180*10)/10,chunks:chunks.length};
+}
+
+/* Page wiring */
+if(typeof document!=="undefined"){
+  const $=id=>document.getElementById(id);
+  document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+    document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===t));
+    document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===t.dataset.p));
+  });
+  const runFace=()=>{const th=+$("fTh").value;$("fTv").textContent=th.toFixed(2);
+    const d=evaluateMatching(th);
+    $("fAcc").textContent=(d.accuracy*100).toFixed(1)+"%";$("fPrec").textContent=(d.precision*100).toFixed(1)+"%";
+    $("fRec").textContent=(d.recall*100).toFixed(1)+"%";$("fBar").style.width=(d.accuracy*100)+"%";
+    $("fOut").textContent=`Top match: ${d.top_match.id} (cosine score ${d.top_match.score})\nCorrect matches TP=${d.tp} · False matches FP=${d.fp} · Missed FN=${d.fn} · Correct rejects TN=${d.tn}\n\nSynthetic embeddings only — not a real-world accuracy claim.`;};
+  $("fRun").onclick=runFace;$("fTh").oninput=runFace;runFace();
+
+  $("rRun").onclick=()=>{$("rOut").textContent="Planner → Researcher → Analyst → Writer…";
+    const d=runResearch($("rTopic").value);
+    if(d.error){$("rOut").textContent=d.error;return}
+    $("rTags").innerHTML=d.key_terms.map(t=>`<span class="tag">${t}</span>`).join("");
+    $("rOut").textContent=d.report;};
+
+  let qi=0;const showQ=()=>{$("iQ").textContent="Q"+(qi+1)+". "+QUESTIONS[$("iRole").value][qi][0]};
+  $("iRole").onchange=()=>{qi=0;showQ()};showQ();
+  $("iRun").onclick=()=>{const[q,kw]=QUESTIONS[$("iRole").value][qi];
+    const d=scoreAnswer($("iAns").value,kw);
+    $("iScore").textContent=d.score;$("iBar").style.width=(d.score*10)+"%";
+    let out=`Score ${d.score}/10 · relevance ${d.relevance} · structure ${d.structure} · depth ${d.depth}\nMatched: ${d.matched.join(", ")||"—"}\nMissing: ${d.missing.join(", ")||"—"}\nFeedback: ${d.feedback}`;
+    if(d.score<5)out+="\nFollow-up: Can you give a specific example from your own project to support that?";
+    qi=(qi+1)%QUESTIONS[$("iRole").value].length;showQ();
+    out+="\n\nNext question is ready above — edit your answer and score again.";
+    $("iOut").textContent=out;};
+
+  $("vRun").onclick=()=>{const d=analyseVideo($("vTx").value,$("vQ").value);
+    $("vOut").textContent=`SUMMARY\n${d.summary.join(" ")}\n\nKEY POINTS: ${d.key_points.join(", ")}\n\nANSWER [${d.qa.timestamp||"--"}] ${d.qa.answer}\n\n${d.word_count} words · ~${d.reading_minutes} min read · ${d.chunks} chunk(s)`;};
+}
+if(typeof module!=="undefined")module.exports={evaluateMatching,runResearch,scoreAnswer,analyseVideo,QUESTIONS};
+</script></body></html>
