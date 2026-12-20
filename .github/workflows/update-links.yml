@@ -17,11 +17,10 @@ jobs:
           p = pathlib.Path('src/data/portfolio.ts')
           s = p.read_text()
           old = "github: 'https://github.com/Thomas0891'"
-          for title, url in [('Finding Missing People', 'https://github.com/Thomas0891/finding-missing-people'), ('Multi-Agent', 'https://github.com/Thomas0891/multi-agent-research')]:
-              i = s.find(title)
-              j = s.find(old, i)
-              assert i >= 0 and j >= 0, title
-              s = s[:j] + "github: '" + url + "'" + s[j+len(old):]
+          parts = s.split(old)
+          print('occurrences', len(parts)-1)
+          assert len(parts) >= 4
+          s = parts[0] + old + parts[1] + "github: 'https://github.com/Thomas0891/finding-missing-people'" + parts[2] + "github: 'https://github.com/Thomas0891/multi-agent-research'" + old.join(parts[3:])
           s = s.replace('thomas-joseph-2b04ab322', 'thomas-joseph28')
           p.write_text(s)
           PY
