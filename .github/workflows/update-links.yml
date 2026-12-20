@@ -13,16 +13,15 @@ jobs:
       - name: Update links
         run: |
           python3 - <<'PY'
-          import pathlib, re
+          import pathlib
           p = pathlib.Path('src/data/portfolio.ts')
           s = p.read_text()
-          urls = ['https://github.com/Thomas0891/finding-missing-people', 'https://github.com/Thomas0891/multi-agent-research']
-          matches = list(re.finditer(r"https://github\.com/Thomas0891(?=['\"])", s))
-          print('matches', len(matches))
-          assert len(matches) >= 3, len(matches)
-          for m, url in zip(reversed(matches[1:3]), reversed(urls)):
-              s = s[:m.start()] + url + s[m.end():]
-          s = s.replace('thomas-joseph-2b04ab322', 'thomas-joseph28')
+          old = "// github: 'https://github.com/Thomas0891/<repo-name>',"
+          parts = s.split(old)
+          print('placeholders', len(parts)-1)
+          assert len(parts) >= 3
+          s = parts[0] + "github: 'https://github.com/Thomas0891/finding-missing-people'," + parts[1] + "github: 'https://github.com/Thomas0891/multi-agent-research'," + old.join(parts[2:])
+          s = s.replace("// Add github: 'https://github.com/Thomas0891/<repo-name>' once the public repo is pushed.", '')
           p.write_text(s)
           PY
           rm -f .github/workflows/update-links.yml
